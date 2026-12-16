@@ -13,6 +13,15 @@ simulator uses a simple random-walk price and full fills. Real markets add
 fees, latency, partial fills, and adverse selection. Always test on real data
 and a venue testnet before you risk money.
 
+## Architecture
+
+![Quotesmith architecture: CLI, bot engine, strategy, exchange interface, paper exchange, journal, and report](docs/architecture.png)
+
+The engine owns the cycle. It reads a snapshot through the exchange interface,
+records data to the SQLite journal, asks the strategy module for quotes and risk
+checks, and sends orders to the exchange. The paper exchange is the default
+venue. A real venue adapter can implement the same interface.
+
 ## Quickstart
 
 Requires Python 3.11 or newer. There are no runtime dependencies.
