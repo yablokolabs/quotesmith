@@ -1,0 +1,30 @@
+# Quotesmith example config. Copy to config.toml and edit.
+
+[strategy]
+symbol = "BTC/USDC"
+quote_qty = "0.002"        # base units per quote
+max_position = "0.010"     # inventory cap, base units
+edge_bps = "1.5"           # quote this far from fair value
+skew_bps = "4"             # shift fair value at full inventory
+hard_position = "0.016"    # flatten above this position
+stop_loss = "-12"          # quote currency loss (realized + unrealized); "off" disables
+pause_after_stop_s = 600   # wait this long after a risk stop
+quote_life_ms = 15000      # order lifetime on the venue
+requote_ticks = 12         # keep a quote if within this many ticks of target
+min_quote_life_ms = 1500   # replace a quote earlier if less life remains
+
+[paper]
+start_balance = "1000"
+base_price = "50000"
+tick_size = "0.01"
+step_size = "0.0001"
+spread_bps = "2"
+volatility_bps = "5"
+maker_fee_bps = "0"
+taker_fee_bps = "2"
+step_ms = 1000
+seed = 7
+
+[run]
+cycle_s = 1.0
+journal_path = "quotesmith.db"
